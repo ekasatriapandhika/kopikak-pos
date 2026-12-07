@@ -66,6 +66,49 @@ const seed = [
     stock: 20,
   },
 ];
+function ProductIllustration({ name = "" }) {
+  const product = name.toLowerCase();
+
+  const illustrations = {
+    americano: { emoji: "☕", color: "#b88761" },
+    "lemon tea": { emoji: "🥛", color: "#e5ad43" },
+    "cafe latte": { emoji: "☕", color: "#bd8b62" },
+    "roti bakar keju": { emoji: "🧀", color: "#e5ad43" },
+    "taro latte": { emoji: "🥛", color: "#a88acb" },
+    "matcha latte": { emoji: "🥛", color: "#83a85b" },
+    cappuccino: { emoji: "☕", color: "#b88761" },
+    chocolate: { emoji: "🥛", color: "#70452f" },
+    "susu senyum dede": { emoji: "🥛", color: "#e8c6a5" },
+    "roti bakar coklat": { emoji: "🍞", color: "#98603d" },
+    "kopi senyum dede": { emoji: "☕", color: "#b88761" },
+    "vanilla latte": { emoji: "☕", color: "#d9bd91" },
+    "hazelnut latte": { emoji: "☕", color: "#a8794f" },
+    "esteh anget": { emoji: "🥛", color: "#a66b45" },
+    "lychee tea": { emoji: "🥛", color: "#e5a4b4" },
+    "stawberry milk": { emoji: "🥛", color: "#e99cac" },
+    "strawberry milk": { emoji: "🥛", color: "#e99cac" },
+    "mocha latte": { emoji: "☕", color: "#80533e" },
+    "sosis bakar": { emoji: "🌭", color: "#c87545" },
+    "chicken nugget": { emoji: "🍗", color: "#dca34d" },
+    "kopi susu gula aren": { emoji: "☕", color: "#a66b45" },
+    "french fries": { emoji: "🍟", color: "#e8b83f" },
+    micau: { emoji: "🥛", color: "#a66b45" },
+  };
+
+  const item = illustrations[product] || {
+    emoji: "☕",
+    color: "#bd8b62",
+  };
+
+  return (
+    <div
+      className="product-illustration"
+      style={{ background: `${item.color}18` }}
+    >
+      <span style={{ fontSize: "58px" }}>{item.emoji}</span>
+    </div>
+  );
+}
 export default function App() {
 const [user, setUser] = useState(null);
 const [employeeId, setEmployeeId] = useState("");
@@ -843,7 +886,7 @@ useEffect(() => {
                       })
                     }
                   >
-                    <span>☕</span>
+                    <ProductIllustration name={p.name} />
                     <b>{p.name}</b>
                     <small>Stok {p.stock}</small>
                     <strong>{rupiah(p.price)}</strong>
